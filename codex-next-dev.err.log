@@ -1,0 +1,3 @@
+ ⚠ Port 3000 is in use by process 9276, using available port 3001 instead.
+[baseline-browser-mapping] The data in this module is over two months old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`
+ ⨯ Unable to acquire lock at C:\Users\HELLO\Desktop\portfolio_-main\.next\dev\lock, is another instance of next dev running?
