@@ -11,6 +11,7 @@ interface ImagePreviewModalProps {
   imageUrl: string
   title: string
   downloadUrl?: string
+  pdfUrl?: string
 }
 
 export default function ImagePreviewModal({
@@ -19,9 +20,11 @@ export default function ImagePreviewModal({
   imageUrl,
   title,
   downloadUrl,
+  pdfUrl,
 }: ImagePreviewModalProps) {
   const [zoom, setZoom] = useState(1)
   const { isMobile, useLiteAnimations } = usePerformanceMode()
+  const showPdfPreview = Boolean(pdfUrl)
 
   useEffect(() => {
     if (!isOpen) {
@@ -33,8 +36,9 @@ export default function ImagePreviewModal({
     if (!downloadUrl) return
 
     const link = document.createElement("a")
+    const extension = downloadUrl.split(".").pop()?.split("?")[0] || "jpg"
     link.href = downloadUrl
-    link.download = `${title.replace(/\s+/g, "_")}.jpg`
+    link.download = `${title.replace(/\s+/g, "_")}.${extension}`
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -66,20 +70,24 @@ export default function ImagePreviewModal({
               </div>
 
               <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setZoom((prev) => Math.max(0.8, prev - 0.1))}
-                  className="premium-button inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300"
-                  aria-label="Zoom out"
-                >
-                  <ZoomOut size={16} />
-                </button>
-                <button
-                  onClick={() => setZoom((prev) => Math.min(2.4, prev + 0.1))}
-                  className="premium-button inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300"
-                  aria-label="Zoom in"
-                >
-                  <ZoomIn size={16} />
-                </button>
+                {!showPdfPreview ? (
+                  <>
+                    <button
+                      onClick={() => setZoom((prev) => Math.max(0.8, prev - 0.1))}
+                      className="premium-button inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300"
+                      aria-label="Zoom out"
+                    >
+                      <ZoomOut size={16} />
+                    </button>
+                    <button
+                      onClick={() => setZoom((prev) => Math.min(2.4, prev + 0.1))}
+                      className="premium-button inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.03] text-zinc-300"
+                      aria-label="Zoom in"
+                    >
+                      <ZoomIn size={16} />
+                    </button>
+                  </>
+                ) : null}
                 {downloadUrl ? (
                   <button
                     onClick={handleDownload}
@@ -101,13 +109,21 @@ export default function ImagePreviewModal({
 
             <div className="max-h-[80vh] overflow-auto bg-zinc-950 p-4 sm:p-6">
               <div className="flex min-h-[40vh] items-center justify-center">
-                <motion.img
-                  src={imageUrl}
-                  alt={title}
-                  animate={{ scale: zoom }}
-                  transition={{ duration: 0.2 }}
-                  className="h-auto max-w-full rounded-[1.5rem] border border-white/8 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
-                />
+                {showPdfPreview ? (
+                  <iframe
+                    src={`${pdfUrl}#view=FitH`}
+                    title={title}
+                    className="h-[75vh] w-full rounded-[1.5rem] border border-white/8 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                  />
+                ) : (
+                  <motion.img
+                    src={imageUrl}
+                    alt={title}
+                    animate={{ scale: zoom }}
+                    transition={{ duration: 0.2 }}
+                    className="h-auto max-w-full rounded-[1.5rem] border border-white/8 shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                  />
+                )}
               </div>
             </div>
           </motion.div>

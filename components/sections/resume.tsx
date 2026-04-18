@@ -10,6 +10,9 @@ import { PremiumButton } from "@/components/ui/premium-button"
 import { SectionShell } from "@/components/ui/section-shell"
 import { SurfaceCard } from "@/components/ui/surface-card"
 
+const resumePreviewImage = "/images/resume.png"
+const resumeDownloadFile = "/images/resume.pdf"
+
 const experience = [
   {
     role: "LLM Engineer",
@@ -53,8 +56,8 @@ export default function Resume() {
 
   const handleDownloadResume = () => {
     const link = document.createElement("a")
-    link.href = "/images/resume.jpeg"
-    link.download = "Sujal_Vaghasiya_Resume.jpeg"
+    link.href = resumeDownloadFile
+    link.download = "Sujal_Vaghasiya_Resume.pdf"
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -77,7 +80,7 @@ export default function Resume() {
               <button className="block w-full text-left" onClick={() => setShowPreview(true)}>
                 <div className="relative aspect-[4/5] w-full">
                   <Image
-                    src="/images/resume.jpeg"
+                    src={resumePreviewImage}
                     alt="Sujal Vaghasiya Resume"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -173,10 +176,11 @@ export default function Resume() {
       <ImagePreviewModal
         isOpen={showPreview}
         onClose={() => setShowPreview(false)}
-        imageUrl="/images/resume.jpeg"
+        imageUrl={resumePreviewImage}
         title="Sujal Vaghasiya Resume"
-        downloadUrl="/images/resume.jpeg"
-      />
+        downloadUrl={resumeDownloadFile}
+        pdfUrl={resumeDownloadFile}
+        />
     </>
   )
 }
